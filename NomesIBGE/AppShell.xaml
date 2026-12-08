@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="NomesIBGE.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:NomesIBGE.Views"
+    Title="Nomes IBGE"
+    Shell.NavBarIsVisible="False">
+
+    <!-- A página é resolvida pelo container de DI (MauiProgram), recebendo os serviços -->
+    <ShellContent
+        Title="Nomes"
+        ContentTemplate="{DataTemplate views:MainPage}"
+        Route="MainPage" />
+
+</Shell>

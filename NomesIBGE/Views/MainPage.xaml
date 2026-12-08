@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:NomesIBGE.Models"
+             x:Class="NomesIBGE.Views.MainPage"
+             Title="Nomes por Localidade"
+             BackgroundColor="#F4F6FA">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,*"
+          RowSpacing="10"
+          Padding="16,12,16,0">
+
+        <!-- Cabeçalho -->
+        <VerticalStackLayout Grid.Row="0" Spacing="2">
+            <Label Text="Nomes mais comuns"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="#1B2A4A" />
+            <Label Text="Censo 2022 · Fonte: API de Dados do IBGE"
+                   FontSize="13"
+                   TextColor="#5A6780" />
+        </VerticalStackLayout>
+
+        <!-- Seleção de Estado -->
+        <Border Grid.Row="1" Style="{StaticResource Cartao}">
+            <VerticalStackLayout Spacing="2">
+                <Label Text="Estado" Style="{StaticResource Rotulo}" />
+                <Picker x:Name="EstadoPicker"
+                        Title="Selecione um estado"
+                        ItemDisplayBinding="{Binding Exibicao, x:DataType=models:Estado}"
+                        SelectedIndexChanged="OnEstadoSelecionado"
+                        TextColor="#1B2A4A" />
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Seleção de Município (opcional) -->
+        <Border Grid.Row="2" Style="{StaticResource Cartao}">
+            <VerticalStackLayout Spacing="2">
+                <Label Text="Município (opcional)" Style="{StaticResource Rotulo}" />
+                <Picker x:Name="MunicipioPicker"
+                        Title="Selecione um estado primeiro"
+                        IsEnabled="False"
+                        ItemDisplayBinding="{Binding Nome, x:DataType=models:Municipio}"
+                        SelectedIndexChanged="OnMunicipioSelecionado"
+                        TextColor="#1B2A4A" />
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Status: localidade consultada, carregando ou erro -->
+        <Grid Grid.Row="3" ColumnDefinitions="*,Auto">
+            <Label x:Name="StatusLabel"
+                   Text="Carregando estados…"
+                   FontSize="14"
+                   TextColor="#5A6780"
+                   VerticalOptions="Center"
+                   LineBreakMode="WordWrap" />
+            <ActivityIndicator x:Name="Carregando"
+                               Grid.Column="1"
+                               IsRunning="True"
+                               IsVisible="True"
+                               Color="#2E5BBA"
+                               HeightRequest="24"
+                               WidthRequest="24" />
+        </Grid>
+
+        <!-- Abas: Mulheres / Homens / Sobrenomes -->
+        <Grid Grid.Row="4" ColumnDefinitions="*,*,*" ColumnSpacing="6">
+            <Button x:Name="AbaMulheres" Grid.Column="0" Text="Mulheres"
+                    Clicked="OnAbaClicada" Style="{StaticResource Aba}" />
+            <Button x:Name="AbaHomens" Grid.Column="1" Text="Homens"
+                    Clicked="OnAbaClicada" Style="{StaticResource Aba}" />
+            <Button x:Name="AbaSobrenomes" Grid.Column="2" Text="Sobrenomes"
+                    Clicked="OnAbaClicada" Style="{StaticResource Aba}" />
+        </Grid>
+
+        <!-- Lista de nomes -->
+        <CollectionView x:Name="NomesLista"
+                        Grid.Row="5"
+                        SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Label Text="Selecione uma localidade para ver os nomes."
+                       HorizontalTextAlignment="Center"
+                       Margin="0,32"
+                       TextColor="#8A94A8" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:NomeFrequencia">
+                    <Border Style="{StaticResource Cartao}" Margin="0,0,0,8">
+                        <Grid ColumnDefinitions="40,*,Auto" ColumnSpacing="10">
+                            <Label Text="{Binding Posicao, StringFormat='{0}º'}"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="#2E5BBA"
+                                   VerticalOptions="Center" />
+                            <Label Grid.Column="1"
+                                   Text="{Binding NomeFormatado}"
+                                   FontSize="17"
+                                   TextColor="#1B2A4A"
+                                   VerticalOptions="Center" />
+                            <Label Grid.Column="2"
+                                   Text="{Binding FrequenciaFormatada}"
+                                   FontSize="13"
+                                   TextColor="#5A6780"
+                                   VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.Footer>
+                <BoxView HeightRequest="12" Color="Transparent" />
+            </CollectionView.Footer>
+        </CollectionView>
+    </Grid>
+</ContentPage>
